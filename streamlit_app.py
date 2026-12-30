@@ -64,8 +64,17 @@ CUSTOM_CSS = """
     color: var(--ks-navy);
   }
 
-  .block-container {
-    padding-top: 1.25rem !important;
+  /* Keep Streamlit toolbar seamlessly blended so it never looks like a clipping bar */
+  [data-testid="stHeader"] {
+    background: rgba(248, 250, 252, 0.92) !important;
+    backdrop-filter: blur(8px);
+    height: 3.5rem !important;
+  }
+
+  /* Main content clears Streamlit's fixed Deploy toolbar comfortably */
+  .block-container,
+  [data-testid="stMainBlockContainer"] {
+    padding-top: 4.6rem !important;
     padding-bottom: 3rem !important;
     max-width: 1480px !important;
   }
@@ -75,7 +84,8 @@ CUSTOM_CSS = """
     border-right: 1px solid var(--ks-border);
   }
 
-  [data-testid="stSidebar"] .block-container {
+  [data-testid="stSidebar"] .block-container,
+  [data-testid="stSidebarUserContent"] {
     padding-top: 1.1rem !important;
   }
 
